@@ -1,0 +1,20 @@
+[project]
+name = "sa701_sdtm_pipeline"
+version = "0.0.1"
+authors = [{ name = "srihari.a@databricks.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "databricks-dlt",
+    "databricks-connect>=15.4,<15.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120

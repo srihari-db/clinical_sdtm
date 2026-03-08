@@ -1,0 +1,44 @@
+# Databricks Asset Bundle — SA701 SDTM Clinical Pipeline
+bundle:
+  name: sa701_sdtm_pipeline
+  uuid: 7f3a2b91-d4c8-4e1f-a6b3-9c5e8f012d34
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+variables:
+  catalog:
+    description: Target catalog
+    default: _sa701
+  schema:
+    description: Target schema for all pipeline output tables
+    default: clinical_sdtm
+  schema_location_base:
+    description: Auto Loader schema metadata location (must not be inside source volume)
+    default: /Volumes/_sa701/dlt1/sdtm_pipeline_metadata/schemas
+  raw_volume_base:
+    description: Base path of raw CSV landing zone
+    default: /Volumes/_sa701/dlt1/raw_landing
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://e2-demo-field-eng.cloud.databricks.com
+    variables:
+      catalog: _sa701
+      schema: clinical_sdtm
+
+  prod:
+    mode: production
+    workspace:
+      host: https://e2-demo-field-eng.cloud.databricks.com
+      root_path: /Workspace/Users/srihari.a@databricks.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: _sa701
+      schema: clinical_sdtm
+    permissions:
+      - user_name: srihari.a@databricks.com
+        level: CAN_MANAGE

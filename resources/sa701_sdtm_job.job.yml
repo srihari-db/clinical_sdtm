@@ -1,0 +1,9 @@
+resources:
+  jobs:
+    sa701_sdtm_job:
+      name: sa701_sdtm_job
+
+      tasks:
+        - task_key: run_sdtm_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.sa701_sdtm_etl.id}

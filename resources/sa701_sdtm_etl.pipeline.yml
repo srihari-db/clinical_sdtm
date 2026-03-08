@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    sa701_sdtm_etl:
+      name: sa701_sdtm_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+
+      # Pipeline-level parameters — accessed in code via spark.conf.get("key")
+      configuration:
+        schema_location_base: ${var.schema_location_base}
+        raw_volume_base: ${var.raw_volume_base}
+
+      libraries:
+        - glob:
+            include: ../src/sa701_sdtm_etl/transformations/**
